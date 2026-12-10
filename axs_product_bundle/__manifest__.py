@@ -1,0 +1,25 @@
+{
+    'name': 'Product Bundles Pro | Product Packs, Combo Products and Kits for Sales and Inventory',
+    'version': '20.0.1.0.0',
+    'category': 'Sales/Sales',
+    'summary': 'Sell several products as one bundle: one line on the quotation, the components in the delivery, '
+               'bundle stock from the components, fixed or computed bundle prices, cost and savings.',
+    'description': 'Product bundles by AXSync.',
+    'author': 'AXSync',
+    'website': 'https://axsync.com',
+    'support': 'hunain@axsync.com',
+    'license': 'OPL-1',
+    'price': 20.0,
+    'currency': 'USD',
+    'depends': ['sale_stock'],
+    'data': [
+        'security/ir.access.csv',
+        'views/product_views.xml',
+        'views/sale_stock_views.xml',
+        'views/bundle_menus.xml',
+        'report/report_templates.xml',
+    ],
+    'images': ['static/description/banner.png'],
+    'installable': True,
+    'application': False,
+}

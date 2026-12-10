@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_bundle_products_sale" name="Bundle Products" parent="sale.product_menu_catalog"
+              action="action_bundle_products" sequence="3"/>
+    <menuitem id="menu_bundle_products_stock" name="Bundle Products" parent="stock.menu_stock_inventory_control"
+              action="action_bundle_products" sequence="3"/>
+</odoo>

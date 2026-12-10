@@ -1,0 +1,4 @@
+id,name,model_id,group_id/id,operation,domain
+access_bundle_line_user,bundle line user,axs.bundle.line,base.group_user,r,
+access_bundle_line_sale_manager,bundle line sales manager,axs.bundle.line,sales_team.group_sale_manager,crud,
+access_bundle_line_stock_manager,bundle line stock manager,axs.bundle.line,stock.group_stock_manager,crud,
