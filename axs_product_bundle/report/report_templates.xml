@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="bundle_components">
+        <t t-set="bundle" t-value="axs_bundle_product.product_tmpl_id"/>
+        <div t-if="bundle.axs_is_bundle and bundle.axs_bundle_show_components and bundle.axs_bundle_line_ids"
+             class="o_axs_bundle_components text-muted" style="font-size: 0.9em;">
+            <t t-foreach="bundle.axs_bundle_line_ids" t-as="component">
+                <div>
+                    <span t-out="'{:g}'.format(component.quantity * (axs_bundle_qty or 0.0))"/>
+                    <span t-field="component.uom_id"/> x <span t-field="component.product_id.display_name"/>
+                </div>
+            </t>
+        </div>
+    </template>
+
+    <template id="report_saleorder_document_bundle" inherit_id="sale.report_saleorder_document">
+        <xpath expr="//td[@name='td_name']" position="inside">
+            <t t-set="axs_bundle_product" t-value="line.product_id"/>
+            <t t-set="axs_bundle_qty" t-value="line.product_uom_qty"/>
+            <t t-call="axs_product_bundle.bundle_components"/>
+        </xpath>
+    </template>
+
+    <template id="report_invoice_document_bundle" inherit_id="account.report_invoice_document">
+        <xpath expr="//td[@name='account_invoice_line_name']" position="inside">
+            <t t-set="axs_bundle_product" t-value="line.product_id"/>
+            <t t-set="axs_bundle_qty" t-value="line.quantity"/>
+            <t t-call="axs_product_bundle.bundle_components"/>
+        </xpath>
+    </template>
+</odoo>
